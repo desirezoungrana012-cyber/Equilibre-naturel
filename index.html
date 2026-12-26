@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équilibre Naturel · Amara Diallo Nutrition</title>
+<meta name="description" content="La méthode Équilibre Naturel aide les femmes africaines à perdre du poids durablement, sans régime, avec les aliments qu'elles mangent déjà.">
+<meta name="theme-color" content="#C99B63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C99B63;
+    --accent:#D4A65A;
+    --ink:#302C28;
+    --ink-soft:#5a534b;
+    --cream:#FBF6EE;
+    --sand:#F3E7D3;
+    --white:#ffffff;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(48,44,40,.10);
+    --font-title:'Playfair Display', Georgia, serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--font-title);line-height:1.15;margin:0 0 .6em;font-weight:700}
+  h1{font-size:clamp(2.1rem,8vw,3.6rem)}
+  h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+  h3{font-size:1.25rem}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:#8a6428;margin-bottom:14px
+  }
+  .center{text-align:center}
+
+  /* Boutons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:14px 28px;border-radius:999px;
+    background:var(--gold);color:var(--ink);
+    font-family:var(--font-body);font-weight:700;font-size:1.02rem;text-decoration:none;
+    border:2px solid var(--gold);cursor:pointer;
+    box-shadow:0 8px 20px rgba(201,155,99,.40);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    width:100%;text-align:center;
+  }
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,155,99,.5);background:var(--accent);border-color:var(--accent)}
+  .btn:focus-visible,summary:focus-visible,.wa-float:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn-outline{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55);box-shadow:none}
+  .btn-outline:hover,.btn-outline:focus-visible{background:rgba(255,255,255,.12);border-color:var(--white);box-shadow:none}
+  .btn-note{display:block;margin-top:12px;font-size:.88rem;color:var(--ink-soft)}
+
+  /* Placeholder circulaire */
+  .circle{
+    position:relative;width:100%;max-width:400px;aspect-ratio:1/1;margin:0 auto;border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, #f1dfc0 0%, var(--accent) 55%, var(--gold) 100%);
+    border:8px solid var(--white);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:rgba(48,44,40,.75);font-size:.9rem;font-weight:500;text-align:center;padding:24px;
+  }
+  .circle svg{width:72px;height:72px;stroke:var(--ink);opacity:.7}
+  .circle::after{
+    content:"";position:absolute;inset:-22px;border-radius:50%;
+    border:2px dashed rgba(201,155,99,.55);pointer-events:none;
+  }
+
+  /* HÉRO */
+  .hero{padding:40px 0 56px;background:linear-gradient(180deg,var(--cream) 0%, var(--sand) 100%)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-title);font-weight:700;font-size:1.05rem;margin-bottom:34px}
+  .brand-dot{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+  .hero-grid{display:grid;gap:44px;align-items:center}
+  .hero h1 em{font-style:normal;color:#9a6d2c}
+  .hero .sub{font-size:1.1rem;color:var(--ink-soft);margin-bottom:26px}
+  .hero .sub strong{color:var(--ink)}
+  .price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:.95rem;color:var(--ink-soft)}
+  .price-old{text-decoration:line-through}
+  .tag{background:var(--ink);color:var(--cream);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+
+  /* PROBLÈME / AGITATION */
+  .problem h2{max-width:18ch}
+  .problem .lead{font-size:1.15rem;max-width:56ch;color:var(--ink-soft)}
+  .pain{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+  .pain li{
+    display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);border-left:6px solid var(--gold)
+  }
+  .pain .n{font-family:var(--font-title);font-size:1.7rem;color:var(--gold);line-height:1}
+  .pain strong{display:block;font-size:1.05rem}
+  .pain span{color:var(--ink-soft);font-size:.96rem}
+  .quote-band{background:var(--ink);color:var(--cream);padding:56px 0;text-align:center}
+  .quote-band p{font-family:var(--font-title);font-size:clamp(1.5rem,5.5vw,2.3rem);line-height:1.25;max-width:22ch;margin:0 auto}
+  .quote-band p span{color:var(--accent)}
+
+  /* SOLUTION */
+  .solution{background:var(--white)}
+  .solution .lead{font-size:1.12rem;color:var(--ink-soft);max-width:60ch}
+  .dishes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px;padding:0;list-style:none}
+  .dishes li{background:var(--sand);color:var(--ink);padding:9px 18px;border-radius:999px;font-weight:600;font-size:.95rem}
+  .nos{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .nos li{display:flex;gap:12px;align-items:center;font-weight:600}
+  .nos svg{flex:none;width:22px;height:22px;stroke:#8a6428}
+
+  /* HISTOIRE */
+  .story-grid{display:grid;gap:36px;align-items:center}
+  .story .circle{max-width:300px}
+  .story p{color:var(--ink-soft)}
+
+  /* BÉNÉFICES */
+  .benefits{background:var(--sand)}
+  .cards{display:grid;gap:18px;margin-top:34px}
+  .card{background:var(--white);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+  .icon{
+    width:60px;height:60px;border-radius:50%;background:var(--cream);border:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px
+  }
+  .icon svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card p{color:var(--ink-soft);margin:0}
+
+  /* TÉMOIGNAGES */
+  .tcards{display:grid;gap:18px;margin-top:34px}
+  .tcard{background:var(--white);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+  .stars{display:flex;gap:3px}
+  .stars svg{width:20px;height:20px;fill:var(--accent)}
+  .tcard blockquote{margin:0;font-size:1.02rem}
+  .who{display:flex;align-items:center;gap:14px;margin-top:auto}
+  .avatar{
+    width:52px;height:52px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,var(--accent),var(--gold));color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-weight:700;border:3px solid var(--cream);box-shadow:0 0 0 2px var(--accent)
+  }
+  .who strong{display:block;line-height:1.2}
+  .who span{font-size:.9rem;color:var(--ink-soft)}
+
+  /* FAQ */
+  .faq{background:var(--white)}
+  .faq-list{max-width:760px;margin:32px auto 0;display:grid;gap:12px}
+  details{background:var(--cream);border-radius:16px;border:1px solid #ecdcc2}
+  summary{
+    cursor:pointer;list-style:none;padding:20px 54px 20px 22px;font-weight:600;position:relative;min-height:56px;display:flex;align-items:center
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    font-size:1.6rem;color:#8a6428;line-height:1;transition:transform .2s ease
+  }
+  details[open] summary::after{content:"–"}
+  details p{padding:0 22px 20px;margin:0;color:var(--ink-soft)}
+
+  /* CTA FINAL */
+  .final{background:var(--ink);color:var(--cream);text-align:center}
+  .final h2{max-width:20ch;margin-left:auto;margin-right:auto}
+  .final .lead{color:#e2d6c3;max-width:46ch;margin:0 auto 26px}
+  .urgency{margin:0 auto 28px;max-width:420px}
+  .urgency p{font-weight:600;color:var(--accent);margin-bottom:12px}
+  .timer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .timer div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 4px}
+  .timer b{display:block;font-family:var(--font-title);font-size:2rem;line-height:1.1}
+  .timer small{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#d9ccb7}
+  .final .price{font-size:1rem;margin-bottom:18px;color:#e2d6c3}
+  .final .price strong{font-family:var(--font-title);font-size:2.2rem;color:var(--white);margin-left:6px}
+  .final .price s{opacity:.7}
+  .final-actions{display:grid;gap:14px;max-width:420px;margin:0 auto}
+  .final .btn-note{color:#d9ccb7}
+
+  footer{background:#25221f;color:#cbbfab;text-align:center;font-size:.86rem;padding:26px 20px 90px}
+
+  /* WhatsApp flottant */
+  .wa-float{
+    position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s ease
+  }
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+
+  /* Apparition douce */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.wa-float{transition:none}
+  }
+
+  /* DESKTOP */
+  @media (min-width:768px){
+    body{font-size:18px}
+    section{padding:96px 0}
+    .hero{padding:48px 0 88px}
+    .hero-grid{grid-template-columns:1.15fr .85fr;gap:60px}
+    .btn{width:auto}
+    .final-actions{grid-template-columns:1fr 1fr;max-width:640px}
+    .final-actions .btn{width:100%}
+    .pain{grid-template-columns:repeat(3,1fr)}
+    .pain li{flex-direction:column;gap:10px}
+    .story-grid{grid-template-columns:.8fr 1.2fr;gap:64px}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .tcards{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- HÉRO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>Amara Diallo Nutrition</div>
+    <div class="hero-grid">
+      <div>
+        <h1>Perds du poids durablement. <em>Avec ce que tu manges déjà.</em></h1>
+        <p class="sub">La méthode <strong>Équilibre Naturel</strong> aide les femmes africaines à perdre <strong>3 à 5 kg en 6 semaines</strong> : sans régime, sans frustration, sans produits importés.</p>
+        <div class="price-line">
+          <span class="tag">Offre de lancement</span>
+          <span class="price-old">50 000 FCFA</span>
+        </div>
+        <a class="btn" href="https://fedapay.com/pay/formation-equilibre-naturel">Je commence maintenant – 35 000 FCFA</a>
+        <span class="btn-note">Paiement sécurisé avec FedaPay</span>
+      </div>
+      <div>
+        <div class="circle" role="img" aria-label="Emplacement pour la photo d'Amara">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          Ta photo ici
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- PROBLÈME -->
+<section class="problem">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Je te comprends</span>
+      <h2>Tu as déjà essayé… et ça n'a pas tenu.</h2>
+      <p class="lead">Les régimes classiques ignorent nos aliments, nos rythmes, nos réalités. Alors tu t'es retrouvée à suivre des règles qui ne sont pas faites pour ta cuisine ni pour ta vie.</p>
+    </div>
+
+    <!-- AGITATION -->
+    <ul class="pain reveal">
+      <li><span class="n">1</span><div><strong>La frustration</strong><span>Des plats « autorisés » introuvables au marché, des repas tristes, une faim qui ne passe pas.</span></div></li>
+      <li><span class="n">2</span><div><strong>L'effet yoyo</strong><span>Les kilos partent vite… et reviennent encore plus vite, avec un peu de culpabilité en plus.</span></div></li>
+      <li><span class="n">3</span><div><strong>L'abandon</strong><span>À force d'efforts qui ne tiennent pas, tu finis par croire que ça ne marchera jamais pour toi.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="quote-band">
+  <div class="wrap reveal">
+    <p>Ce n'est pas ta faute. <span>La méthode n'était pas faite pour toi.</span></p>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="wrap reveal">
+    <span class="eyebrow">La solution</span>
+    <h2>Équilibre Naturel. La méthode pensée pour toi.</h2>
+    <p class="lead">Une approche progressive qui s'appuie sur les plats de chez nous : on garde tes saveurs, on réorganise intelligemment ton assiette.</p>
+    <ul class="dishes" aria-label="Exemples de plats">
+      <li>Thiéboudienne</li><li>Foutou</li><li>Kedjenou</li>
+    </ul>
+    <ul class="nos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pas de substitut importé.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pas de honte.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Juste un nouveau rapport à la nourriture.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section class="story">
+  <div class="wrap story-grid">
+    <div class="circle reveal" role="img" aria-label="Emplacement pour une photo d'Amara">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      Photo d'Amara
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Mon histoire</span>
+      <h2>Moi aussi, je suis passée par là.</h2>
+      <p>Après ma grossesse, j'ai perdu <strong>12 kg</strong> sans quitter ma cuisine : j'ai simplement appris à la réinventer. Pas de poudres, pas de produits venus d'ailleurs.</p>
+      <p>Depuis 3 ans, j'enseigne cette méthode à des femmes comme toi. Aujourd'hui, c'est ton tour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BÉNÉFICES -->
+<section class="benefits">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Ce que tu obtiens</span>
+      <h2>Trois raisons pour que ça tienne, cette fois.</h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/></svg></div>
+        <h3>Recettes 100 % africaines</h3>
+        <p>Tout ce que tu cuisines déjà, réorganisé intelligemment.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg></div>
+        <h3>Résultats en 6 semaines</h3>
+        <p>Un programme progressif, pas un sprint épuisant.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></div>
+        <h3>Amara avec toi à chaque étape</h3>
+        <p>Accès au groupe WhatsApp privé inclus.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Elles l'ont fait</span>
+      <h2>Elles en parlent mieux que moi.</h2>
+    </div>
+    <div class="tcards">
+      <article class="tcard reveal">
+        <div class="stars" role="img" aria-label="5 étoiles sur 5">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+        </div>
+        <blockquote>« En 6 semaines j'ai perdu 4 kg sans souffrir. Amara m'a appris à manger ce que j'aime autrement. »</blockquote>
+        <div class="who"><div class="avatar" aria-hidden="true">FK</div><div><strong>Fatou K.</strong><span>Dakar</span></div></div>
+      </article>
+      <article class="tcard reveal">
+        <div class="stars" role="img" aria-label="5 étoiles sur 5">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+        </div>
+        <blockquote>« Le meilleur investissement santé de l'année. Les recettes sont adaptées à nos aliments locaux. »</blockquote>
+        <div class="who"><div class="avatar" aria-hidden="true">AM</div><div><strong>Aïcha M.</strong><span>Abidjan</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Tes questions</span>
+      <h2>Tu te demandes peut-être…</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Est-ce que ça marche si je n'ai pas le temps de cuisiner ?</summary>
+        <p>Oui. Le programme est conçu pour les femmes actives : chaque recette prend 20 minutes maximum.</p>
+      </details>
+      <details>
+        <summary>Faut-il acheter des produits spéciaux ?</summary>
+        <p>Non. Uniquement des aliments du marché local, ceux que tu connais déjà.</p>
+      </details>
+      <details>
+        <summary>Et si je ne vois pas de résultats en 6 semaines ?</summary>
+        <p>Amara t'offre un accompagnement personnalisé supplémentaire, sans frais.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" id="rejoindre">
+  <div class="wrap reveal">
+    <h2>Ta nouvelle façon de manger commence ici.</h2>
+    <p class="lead">Rejoins Équilibre Naturel et retrouve ta silhouette avec les plats que tu aimes.</p>
+
+    <div class="urgency" id="urgency">
+      <p>L'offre de lancement expire dans 48 h</p>
+      <div class="timer" id="timer" aria-live="off">
+        <div><b id="t-h">48</b><small>heures</small></div>
+        <div><b id="t-m">00</b><small>minutes</small></div>
+        <div><b id="t-s">00</b><small>secondes</small></div>
+      </div>
+    </div>
+
+    <div class="price"><s>50 000 FCFA</s><strong>35 000 FCFA</strong></div>
+
+    <div class="final-actions">
+      <a class="btn" href="https://fedapay.com/pay/formation-equilibre-naturel">Je prends ma place à 35 000 F</a>
+      <a class="btn btn-outline" href="https://wa.me/22663261758" target="_blank" rel="noopener">Une question ? WhatsApp</a>
+    </div>
+    <span class="btn-note">Paiement sécurisé avec FedaPay</span>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 Amara Diallo Nutrition · Tous droits réservés</footer>
+
+<!-- WhatsApp flottant -->
+<a class="wa-float" href="https://wa.me/22663261758" target="_blank" rel="noopener" aria-label="Écrire à Amara sur WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.8 3 15.95c0 2.28.6 4.5 1.74 6.46L3 29l6.76-1.7a13.1 13.1 0 0 0 6.28 1.6C23.2 28.9 29 23.1 29 15.95 29 8.8 23.2 3 16.04 3zm0 23.7c-1.95 0-3.86-.52-5.52-1.5l-.4-.23-4.01 1.01 1.07-3.9-.26-.4a10.6 10.6 0 0 1-1.62-5.7c0-5.86 4.8-10.63 10.7-10.63 5.9 0 10.7 4.77 10.7 10.63 0 5.87-4.8 10.72-10.66 10.72zm5.86-7.96c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.5-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.44 5.47 4.83.76.33 1.36.52 1.82.67.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/></svg>
+</a>
+
+<script>
+  // ===== Compte à rebours de l'offre de lancement =====
+  // IMPORTANT : mets ici la vraie date/heure de fin de ton offre (format AAAA-MM-JJTHH:MM:SS).
+  // Quand la date est passée, le compte à rebours disparaît automatiquement.
+  var OFFER_END = new Date('2026-12-27T23:59:59');
+
+  (function () {
+    var box = document.getElementById('urgency');
+    var h = document.getElementById('t-h');
+    var m = document.getElementById('t-m');
+    var s = document.getElementById('t-s');
+    function pad(n){ return String(n).padStart(2, '0'); }
+    function tick() {
+      var left = OFFER_END.getTime() - Date.now();
+      if (isNaN(left) || left <= 0) { box.style.display = 'none'; return false; }
+      var total = Math.floor(left / 1000);
+      h.textContent = pad(Math.floor(total / 3600));
+      m.textContent = pad(Math.floor((total % 3600) / 60));
+      s.textContent = pad(total % 60);
+      return true;
+    }
+    if (tick()) {
+      var id = setInterval(function () { if (!tick()) clearInterval(id); }, 1000);
+    }
+  })();
+
+  // ===== Apparition douce au scroll =====
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
